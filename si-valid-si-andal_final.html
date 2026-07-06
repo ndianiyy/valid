@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#FFF8EF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Si Valid">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF8EF'/%3E%3Ccircle cx='50' cy='54' r='34' fill='%23CFEFE4'/%3E%3Ccircle cx='38' cy='48' r='5' fill='%233E3A36'/%3E%3Ccircle cx='62' cy='48' r='5' fill='%233E3A36'/%3E%3Cpath d='M36 64 Q50 76 64 64' stroke='%233E3A36' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23FFF8EF'/%3E%3Ccircle cx='50' cy='54' r='34' fill='%23CFEFE4'/%3E%3Ccircle cx='38' cy='48' r='5' fill='%233E3A36'/%3E%3Ccircle cx='62' cy='48' r='5' fill='%233E3A36'/%3E%3Cpath d='M36 64 Q50 76 64 64' stroke='%233E3A36' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>Si Valid &amp; Si Andal — Kalkulator Validitas &amp; Reliabilitas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
+
+  :root{
+    --cream:#FFF8EF;
+    --mint:#CFEFE4;
+    --mint-deep:#5FBFA0;
+    --peach:#FFD9C2;
+    --peach-deep:#E8855A;
+    --coral:#FF8B7D;
+    --ink:#3E3A36;
+    --ink-soft:#8A8378;
+    --line:#EDE3D3;
+    --yellow:#FFE08A;
+  }
+
+  *{box-sizing:border-box;}
+
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(circle at 92% 6%, var(--peach) 0, var(--peach) 60px, transparent 61px),
+      radial-gradient(circle at 4% 90%, var(--mint) 0, var(--mint) 90px, transparent 91px);
+    background-repeat:no-repeat;
+    min-height:100vh;
+  }
+
+  h1,h2,h3{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    margin:0;
+  }
+
+  .wrap{
+    max-width:760px;
+    margin:0 auto;
+    padding:36px 20px 80px;
+  }
+
+  /* ---------- HEADER ---------- */
+  header{
+    text-align:center;
+    margin-bottom:34px;
+  }
+  .mascots{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    margin-bottom:6px;
+  }
+  .mascot{
+    width:74px;
+    height:74px;
+  }
+  .bob{
+    animation:bob 3.4s ease-in-out infinite;
+  }
+  .bob.delay{ animation-delay:.5s; }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0) rotate(-2deg); }
+    50%{ transform:translateY(-8px) rotate(2deg); }
+  }
+  header h1{
+    font-size:30px;
+    color:var(--ink);
+    margin-bottom:6px;
+    letter-spacing:.2px;
+  }
+  header p{
+    color:var(--ink-soft);
+    font-size:15px;
+    max-width:430px;
+    margin:0 auto;
+    line-height:1.55;
+  }
+
+  /* ---------- CARD ---------- */
+  .card{
+    background:#fff;
+    border:2px solid var(--line);
+    border-radius:24px;
+    padding:24px;
+    margin-bottom:22px;
+    position:relative;
+  }
+  .card-title{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    font-size:17px;
+    margin-bottom:14px;
+  }
+  .badge{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:var(--yellow);
+    font-size:14px;
+    flex:none;
+  }
+
+  /* ---------- TOOLBAR ---------- */
+  .toolbar{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+  button{
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    border:2px solid var(--ink);
+    background:#fff;
+    color:var(--ink);
+    padding:9px 14px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:transform .12s ease, box-shadow .12s ease;
+    box-shadow:3px 3px 0 var(--ink);
+  }
+  button:hover{
+    transform:translate(-1px,-1px);
+    box-shadow:4px 4px 0 var(--ink);
+  }
+  button:active{
+    transform:translate(2px,2px);
+    box-shadow:0 0 0 var(--ink);
+  }
+  button.primary{
+    background:var(--coral);
+    color:#fff;
+    border-color:var(--coral);
+    box-shadow:3px 3px 0 var(--peach-deep);
+  }
+  button.primary:hover{ box-shadow:4px 4px 0 var(--peach-deep); }
+  button.primary:active{ box-shadow:0 0 0 var(--peach-deep); }
+  button.ghost{
+    background:var(--cream);
+    border-color:var(--line);
+    color:var(--ink-soft);
+    box-shadow:none;
+  }
+  button.ghost:hover{ transform:none; box-shadow:none; border-color:var(--ink-soft); }
+
+  /* ---------- TABLE ---------- */
+  .table-scroll{
+    overflow-x:auto;
+    border:2px dashed var(--line);
+    border-radius:16px;
+    padding:6px;
+  }
+  table{
+    border-collapse:separate;
+    border-spacing:5px;
+    width:100%;
+  }
+  th{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--mint-deep);
+    background:#EFFAF6;
+    padding:8px 4px;
+    border-radius:10px;
+    min-width:60px;
+    text-align:center;
+  }
+  th.row-head{
+    color:var(--ink-soft);
+    background:var(--cream);
+    min-width:50px;
+  }
+  td{ padding:0; }
+  td input{
+    width:100%;
+    min-width:54px;
+    height:36px;
+    text-align:center;
+    border:2px solid var(--line);
+    border-radius:10px;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ink);
+    background:var(--cream);
+    transition:border-color .12s ease, background .12s ease;
+  }
+  td input:focus{
+    outline:none;
+    border-color:var(--coral);
+    background:#fff;
+  }
+  td.row-num{
+    text-align:center;
+    font-weight:700;
+    color:var(--ink-soft);
+    font-size:13px;
+  }
+
+  /* ---------- RESULTS ---------- */
+  #results{ display:none; }
+  .stat-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(150px,1fr));
+    gap:12px;
+    margin-bottom:18px;
+  }
+  .stat{
+    border-radius:18px;
+    padding:16px;
+    text-align:center;
+    border:2px solid var(--line);
+  }
+  .stat.mint{ background:#EFFAF6; border-color:#D7F0E6; }
+  .stat.peach{ background:#FFF1E8; border-color:#FBE0CC; }
+  .stat.yellow{ background:#FFF9E5; border-color:#FBEFC2; }
+  .stat .label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .stat .value{
+    font-family:'Fredoka', sans-serif;
+    font-size:26px;
+    font-weight:600;
+    color:var(--ink);
+  }
+  .stat .tag{
+    display:inline-block;
+    margin-top:6px;
+    font-size:11.5px;
+    font-weight:700;
+    padding:2px 10px;
+    border-radius:999px;
+  }
+  .tag.good{ background:var(--mint); color:#27725C; }
+  .tag.good2{ background:#E3F5EE; color:#3E9678; }
+  .tag.mid{ background:var(--yellow); color:#8A6A12; }
+  .tag.low{ background:var(--peach); color:#A85327; }
+  .tag.bad{ background:#FFD9D2; color:#C44A35; }
+
+  .item-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13.5px;
+    margin-top:6px;
+  }
+  .item-table th{
+    text-align:left;
+    background:none;
+    color:var(--ink-soft);
+    font-size:12px;
+    border-bottom:2px solid var(--line);
+    padding:6px 8px;
+    border-radius:0;
+  }
+  .item-table th:last-child, .item-table td:last-child{ text-align:right; }
+  .item-table td{
+    padding:9px 8px;
+    border-bottom:1px solid var(--line);
+    font-weight:700;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    padding:3px 10px;
+    border-radius:999px;
+    font-size:12px;
+    font-weight:700;
+  }
+  .pill.valid{ background:var(--mint); color:#27725C; }
+  .pill.invalid{ background:#FFD9D2; color:#C44A35; }
+
+  /* ---------- item name input (header) ---------- */
+  th .item-name-input{
+    width:100%;
+    border:none;
+    background:transparent;
+    text-align:center;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--mint-deep);
+    padding:2px;
+  }
+  th .item-name-input:focus{
+    outline:none;
+    background:#fff;
+    border-radius:6px;
+  }
+
+  /* ---------- per-row delete button ---------- */
+  td.row-del-cell{ text-align:center; }
+  button.row-del{
+    width:28px; height:28px; padding:0;
+    border-radius:50%;
+    border:2px solid var(--ink);
+    background:#FFD9D2;
+    color:#C44A35;
+    font-size:13px;
+    font-weight:700;
+    box-shadow:2px 2px 0 var(--ink);
+    line-height:1;
+  }
+  button.row-del:hover{ transform:translate(-1px,-1px); box-shadow:3px 3px 0 var(--ink); }
+  button.row-del:active{ transform:translate(1px,1px); box-shadow:0 0 0 var(--ink); }
+
+  /* ---------- r tabel manual field ---------- */
+  .rtabel-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:14px;
+  }
+  .rtabel-row label{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .rtabel-row input{
+    width:100px;
+    height:34px;
+    text-align:center;
+    border:2px solid var(--line);
+    border-radius:10px;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:13.5px;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  .rtabel-row input:focus{ outline:none; border-color:var(--coral); background:#fff; }
+  .rtabel-row .hint{ font-size:11.5px; color:var(--ink-soft); }
+
+  .case-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:13px;
+    margin-bottom:16px;
+  }
+  .case-table td, .case-table th{
+    padding:7px 8px;
+    border-bottom:1px solid var(--line);
+    text-align:left;
+  }
+  .case-table th{
+    background:none;
+    color:var(--ink-soft);
+    font-size:12px;
+    border-radius:0;
+  }
+  .case-table td.num{ text-align:right; font-weight:700; }
+
+  .crit-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12.5px;
+    margin-top:2px;
+  }
+  .crit-table caption{
+    text-align:left;
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:13px;
+    color:var(--ink);
+    padding-bottom:8px;
+    caption-side:top;
+  }
+  .crit-table td{
+    padding:5px 8px;
+    border-bottom:1px solid var(--line);
+  }
+  .crit-table td:first-child{ font-weight:700; width:90px; }
+  .crit-table tr.active td{ background:#FFF9E5; border-radius:8px; }
+
+  .note{
+    margin-top:16px;
+    background:var(--cream);
+    border:2px dashed var(--line);
+    border-radius:14px;
+    padding:12px 16px;
+    font-size:13px;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+
+  /* ---------- SPSS-STYLE OUTPUT ---------- */
+  .spss-wrap{
+    background:#fff;
+    border:1px solid #999;
+    padding:18px 20px 22px;
+    font-family:'Times New Roman', Times, serif;
+    color:#000;
+    font-size:13px;
+  }
+  .spss-wrap h3{
+    font-family:'Times New Roman', Times, serif;
+    font-weight:bold;
+    font-size:14px;
+    margin:18px 0 6px;
+    color:#000;
+  }
+  .spss-wrap h3:first-child{ margin-top:0; }
+  .spss-table{
+    width:100%;
+    border-collapse:collapse;
+    font-family:'Times New Roman', Times, serif;
+    font-size:12.5px;
+    margin-bottom:4px;
+  }
+  .spss-table caption{
+    text-align:left;
+    font-weight:bold;
+    font-size:12.5px;
+    padding-bottom:4px;
+    caption-side:top;
+  }
+  .spss-table th, .spss-table td{
+    border:none;
+    padding:4px 10px;
+    text-align:left;
+  }
+  .spss-table thead tr:first-child th{
+    border-top:2px solid #000;
+    border-bottom:1px solid #000;
+    font-weight:normal;
+  }
+  .spss-table tbody tr:last-child td{
+    border-bottom:2px solid #000;
+  }
+  .spss-table td.num, .spss-table th.num{ text-align:right; }
+  .spss-note{
+    font-size:11px;
+    color:#000;
+    margin-top:4px;
+    font-family:'Times New Roman', Times, serif;
+  }
+  .spss-toolbar{
+    margin-top:14px;
+    text-align:right;
+  }
+  .spss-toolbar button{
+    font-size:12px;
+    padding:6px 12px;
+  }
+
+  /* ---------- SWIPEABLE TABS ---------- */
+  .tabbar{
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    padding-bottom:10px;
+    margin-bottom:4px;
+    border-bottom:2px solid var(--line);
+  }
+  .tabbtn{
+    flex:0 0 auto;
+    background:var(--cream);
+    border:2px solid var(--line);
+    border-radius:999px;
+    padding:8px 14px;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    cursor:pointer;
+    white-space:nowrap;
+  }
+  .tabbtn.active{
+    background:var(--mint);
+    border-color:var(--mint);
+    color:#fff;
+  }
+  .tab-swipe-area{
+    overflow:hidden;
+    touch-action: pan-y;
+    cursor:grab;
+  }
+  .tab-swipe-area.dragging{ cursor:grabbing; }
+  .tab-track{
+    display:flex;
+    width:400%;
+    transition: transform 0.28s ease;
+  }
+  .tab-track.no-transition{ transition:none; }
+  .tab-panel{
+    flex:0 0 25%;
+    width:25%;
+    box-sizing:border-box;
+    padding:14px 2px 4px;
+    min-width:0;
+  }
+  .swipe-hint{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    margin:10px 0 16px;
+  }
+  @media (min-width:640px){
+    .swipe-hint{ display:none; }
+  }
+
+  footer{
+    text-align:center;
+    color:var(--ink-soft);
+    font-size:12.5px;
+    margin-top:30px;
+  }
+
+  @media (max-width:480px){
+    header h1{ font-size:24px; }
+    .mascot{ width:58px; height:58px; }
+  }
+
+  /* ---------- FORMULA CARD ---------- */
+  .formula-tabs{
+    display:flex;
+    gap:6px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+  }
+  .ftab{
+    flex:0 0 auto;
+    background:var(--cream);
+    border:2px solid var(--line);
+    border-radius:999px;
+    padding:7px 13px;
+    font-family:'Nunito', sans-serif;
+    font-weight:700;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .ftab.active{ background:var(--peach); border-color:var(--peach-deep); color:var(--peach-deep); }
+  .fpanel{ display:none; }
+  .fpanel.active{ display:block; }
+  .formula-box{
+    background:var(--cream);
+    border:2px dashed var(--line);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:10px;
+    overflow-x:auto;
+    text-align:center;
+    font-size:16px;
+  }
+  .formula-legend{
+    font-size:12.5px;
+    color:var(--ink-soft);
+    line-height:1.7;
+  }
+  .formula-legend b{ color:var(--ink); }
+
+  /* ---------- STEP-BY-STEP ---------- */
+  .step-card{
+    background:#EFFAF6;
+    border:2px solid #D7F0E6;
+    border-radius:16px;
+    padding:14px 16px;
+    margin-bottom:14px;
+  }
+  .step-card h4{
+    font-family:'Fredoka', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    color:var(--mint-deep);
+    margin:0 0 10px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .step-card .stepnum{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--mint-deep);
+    color:#fff;
+    font-size:11px;
+    flex:none;
+  }
+  .step-table{
+    width:100%;
+    border-collapse:collapse;
+    font-size:12.5px;
+    margin-bottom:6px;
+  }
+  .step-table th{
+    background:#fff;
+    color:var(--ink-soft);
+    font-size:11.5px;
+    padding:6px 8px;
+    border-radius:0;
+    border-bottom:2px solid #D7F0E6;
+    text-align:center;
+  }
+  .step-table td{
+    padding:6px 8px;
+    text-align:center;
+    border-bottom:1px solid #D7F0E6;
+    font-weight:700;
+  }
+  .step-formula{
+    background:#fff;
+    border-radius:12px;
+    padding:10px 14px;
+    margin-top:8px;
+    text-align:center;
+    font-size:15px;
+    overflow-x:auto;
+  }
+  .step-result{
+    text-align:center;
+    margin-top:6px;
+  }
+  .step-result .big{
+    font-family:'Fredoka', sans-serif;
+    font-size:32px;
+    font-weight:600;
+    color:var(--mint-deep);
+  }
+
+  /* ---------- NORMAL CURVE ---------- */
+  .normal-stats{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(120px,1fr));
+    gap:10px;
+    margin-bottom:14px;
+  }
+  .normal-stats .stat{ padding:12px; }
+  .normal-stats .value{ font-size:20px; }
+  .normal-svg-wrap{
+    background:#fff;
+    border:2px dashed var(--line);
+    border-radius:16px;
+    padding:10px;
+    margin-bottom:12px;
+  }
+  .normal-svg-wrap svg{ width:100%; height:auto; display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="mascots">
+      <svg class="mascot bob" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="54" r="38" fill="#CFEFE4"/>
+        <circle cx="36" cy="48" r="6" fill="#3E3A36"/>
+        <circle cx="64" cy="48" r="6" fill="#3E3A36"/>
+        <path d="M34 64 Q50 78 66 64" stroke="#3E3A36" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M30 22 Q50 4 70 22" stroke="#5FBFA0" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="10" r="6" fill="#5FBFA0"/>
+      </svg>
+      <svg class="mascot bob delay" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="54" r="38" fill="#FFD9C2"/>
+        <circle cx="36" cy="48" r="6" fill="#3E3A36"/>
+        <circle cx="64" cy="48" r="6" fill="#3E3A36"/>
+        <path d="M34 66 Q50 56 66 66" stroke="#3E3A36" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M20 30 L28 18 M80 30 L72 18" stroke="#E8855A" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h1>Si Valid &amp; Si Andal</h1>
+    <p>Teman kecilmu buat ngecek validitas dan reliabilitas kuesioner. Isi skor, klik hitung, beres!</p>
+  </header>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">📚</span><h2>Rumus yang dipakai</h2></div>
+    <div class="formula-tabs" id="formulaTabs">
+      <button type="button" class="ftab active" data-f="0">✅ Validitas</button>
+      <button type="button" class="ftab" data-f="1">🔍 Reliabilitas</button>
+      <button type="button" class="ftab" data-f="2">🔔 Normalitas</button>
+    </div>
+
+    <div class="fpanel active" data-fp="0">
+      <div class="formula-box">\( r_{xy} = \dfrac{n\sum XY - (\sum X)(\sum Y)}{\sqrt{\left[n\sum X^2-(\sum X)^2\right]\left[n\sum Y^2-(\sum Y)^2\right]}} \)</div>
+      <div class="formula-legend">
+        <b>r_xy</b> = korelasi item‑total (dihitung di sini pakai Corrected Item‑Total Correlation, versi setara Pearson yang dipakai SPSS) &middot;
+        <b>X</b> = skor item &middot; <b>Y</b> = skor total sisa item lain.<br>
+        Item dinyatakan <b>valid</b> jika r hitung &gt; r tabel (df = n − 2, α = 0,05).
+      </div>
+    </div>
+
+    <div class="fpanel" data-fp="1">
+      <div class="formula-box">\( \alpha = \dfrac{k}{k-1}\left(1-\dfrac{\sum s_i^2}{s_t^2}\right) \)</div>
+      <div class="formula-legend">
+        <b>k</b> = jumlah item &middot; <b>Σs²ᵢ</b> = jumlah varians tiap item &middot; <b>s²ₜ</b> = varians total skor.<br>
+        Interpretasi: ≥0,90 sangat reliabel &middot; 0,70–0,89 reliabel &middot; 0,60–0,69 cukup reliabel &middot; 0,50–0,59 rendah &middot; &lt;0,50 tidak reliabel.
+      </div>
+    </div>
+
+    <div class="fpanel" data-fp="2">
+      <div class="formula-box">\( \text{Skewness} = \dfrac{n}{(n-1)(n-2)}\sum\left(\dfrac{Y_i-\bar Y}{s}\right)^3 \qquad \text{Kurtosis} = \dfrac{n(n+1)}{(n-1)(n-2)(n-3)}\sum\left(\dfrac{Y_i-\bar Y}{s}\right)^4 - \dfrac{3(n-1)^2}{(n-2)(n-3)} \)</div>
+      <div class="formula-legend">
+        Data dianggap <b>cenderung berdistribusi normal</b> jika nilai skewness dan kurtosis berada di rentang kira‑kira −2 sampai +2.
+        Untuk kepastian statistik, uji ini bisa dilengkapi dengan Shapiro‑Wilk atau Kolmogorov‑Smirnov di software (SPSS/JASP/R).
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="badge">📋</span><h2>1. Masukkan data skor</h2></div>
+
+    <div class="toolbar">
+      <button id="addRow">➕ Responden</button>
+      <button id="addCol">➕ Item</button>
+      <button id="delRow" class="ghost">➖ Responden</button>
+      <button id="delCol" class="ghost">➖ Item</button>
+    </div>
+
+    <div class="table-scroll">
+      <table id="dataTable"></table>
+    </div>
+    <p style="font-size:12.5px; color:var(--ink-soft); margin:10px 2px 0;">Baris terakhir &amp; kolom terakhir otomatis menampilkan rata-rata 🍡</p>
+
+    <div class="rtabel-row">
+      <label for="rTabelManual">r tabel manual (opsional)</label>
+      <input type="number" id="rTabelManual" step="0.001" placeholder="mis. 0.632">
+      <span class="hint">kosongkan untuk pakai r tabel otomatis sesuai jumlah responden</span>
+    </div>
+
+    <div class="toolbar" style="margin-top:18px; margin-bottom:0;">
+      <button id="calc" class="primary" style="flex:1; min-width:160px; font-size:15px; padding:12px 18px;">✨ Hitung sekarang</button>
+    </div>
+  </div>
+
+  <div id="results">
+    <div class="card" style="padding-bottom:0;">
+      <div class="tabbar" id="tabbar">
+        <button class="tabbtn active" data-tab="0">🧾 Ringkasan</button>
+        <button class="tabbtn" data-tab="1">🔍 Reliabilitas</button>
+        <button class="tabbtn" data-tab="2">🌟 Item-Total</button>
+        <button class="tabbtn" data-tab="3">📐 Langkah Detail</button>
+        <button class="tabbtn" data-tab="4">🔔 Kurva Normal</button>
+        <button class="tabbtn" data-tab="5">🖨️ Ala SPSS</button>
+      </div>
+      <div class="tab-swipe-area" id="tabSwipeArea">
+        <div class="tab-track" id="tabTrack">
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">🧾</span><h2>Ringkasan responden</h2></div>
+            <table class="case-table" id="caseTable"></table>
+          </div>
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">🔍</span><h2>Hasil reliabilitas</h2></div>
+            <div class="stat-grid" id="reliabilityStats"></div>
+            <table class="crit-table" id="critTable">
+              <caption>Interpretasi nilai α</caption>
+            </table>
+          </div>
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">🌟</span><h2>Item-total statistics (ala SPSS)</h2></div>
+            <div class="table-scroll" style="border:none; padding:0;">
+            <table class="item-table" id="itemTable"></table>
+            </div>
+            <div class="note" id="noteBox"></div>
+          </div>
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">📐</span><h2>Langkah perhitungan (Cronbach's Alpha)</h2></div>
+            <p style="font-size:12.5px; color:var(--ink-soft); margin:0 0 12px;">Perhitungan detail langkah demi langkah dari data yang kamu masukkan, sama seperti contoh perhitungan manual.</p>
+            <div id="stepByStep"></div>
+          </div>
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">🔔</span><h2>Uji normalitas &amp; kurva normal</h2></div>
+            <p style="font-size:12.5px; color:var(--ink-soft); margin:0 0 12px;">Berdasarkan skor total tiap responden. Histogram (batang) dibandingkan dengan kurva normal ideal (garis).</p>
+            <div class="normal-stats" id="normalStats"></div>
+            <div class="normal-svg-wrap" id="normalSvgWrap"></div>
+            <div class="note" id="normalNote"></div>
+          </div>
+
+          <div class="tab-panel">
+            <div class="card-title"><span class="badge">🖨️</span><h2>Tampilan ala SPSS</h2></div>
+            <p style="font-size:12.5px; color:var(--ink-soft); margin:0 0 12px;">Format ini dibuat menyerupai tampilan Output Viewer SPSS (menu Analyze &gt; Scale &gt; Reliability Analysis), cocok buat lampiran laporan/skripsi.</p>
+            <div class="spss-wrap" id="spssOutput"></div>
+            <div class="spss-toolbar">
+              <button type="button" class="ghost" id="copySpss">📋 Salin sebagai teks</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <p class="swipe-hint">👉 geser (swipe) kartu ini ke kiri/kanan untuk ganti tab, atau klik tab di atas</p>
+    </div>
+  </div>
+
+  <footer>Dibuat dengan 🍡 supaya statistik nggak nyeremin.</footer>
+</div>
+
+<script>
+let rows = 5;
+let cols = 4;
+let data = Array.from({length: rows}, () => Array.from({length: cols}, () => 0));
+let itemNames = Array.from({length: cols}, (_, c) => 'Item ' + (c+1));
+
+function mean(arr){ return arr.reduce((a,b)=>a+b,0)/arr.length; }
+function fmt2(v){ return (Math.round(v*100)/100).toFixed(2); }
+
+function renderTable(){
+  const table = document.getElementById('dataTable');
+  let html = '<tr><th class="row-head">No.</th>';
+  for(let c=0;c<cols;c++){
+    html += '<th><input type="text" class="item-name-input" data-h="'+c+'" value="'+itemNames[c]+'"></th>';
+  }
+  html += '<th style="background:#FFF1E8; color:var(--peach-deep);">Rata² baris</th><th class="row-head"></th></tr>';
+  for(let r=0;r<rows;r++){
+    html += '<tr><td class="row-num">'+(r+1)+'</td>';
+    for(let c=0;c<cols;c++){
+      html += '<td><input type="number" data-r="'+r+'" data-c="'+c+'" value="'+data[r][c]+'" /></td>';
+    }
+    html += '<td class="row-num" data-rowavg="'+r+'" style="color:var(--peach-deep); font-weight:700;">'+fmt2(mean(data[r]))+'</td>';
+    html += '<td class="row-del-cell"><button type="button" class="row-del" data-delr="'+r+'" title="Hapus responden ini">&times;</button></td></tr>';
+  }
+  html += '<tr><th class="row-head" style="background:#FFF1E8; color:var(--peach-deep);">Rata² kolom</th>';
+  for(let c=0;c<cols;c++){
+    const colVals = data.map(row=>row[c]);
+    html += '<th data-colavg="'+c+'" style="background:#FFF1E8; color:var(--peach-deep);">'+fmt2(mean(colVals))+'</th>';
+  }
+  html += '<th></th><th></th></tr>';
+  table.innerHTML = html;
+  table.querySelectorAll('input[type=number]').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const r = +e.target.dataset.r, c = +e.target.dataset.c;
+      data[r][c] = parseFloat(e.target.value) || 0;
+      updateAverages();
+    });
+  });
+  table.querySelectorAll('.item-name-input').forEach(inp => {
+    inp.addEventListener('input', e => {
+      const c = +e.target.dataset.h;
+      itemNames[c] = e.target.value.trim() || ('Item ' + (c+1));
+    });
+  });
+  table.querySelectorAll('.row-del').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if(rows <= 3) return;
+      const r = +btn.dataset.delr;
+      data.splice(r, 1);
+      rows--;
+      renderTable();
+    });
+  });
+}
+
+function updateAverages(){
+  for(let r=0;r<rows;r++){
+    const cell = document.querySelector('[data-rowavg="'+r+'"]');
+    if(cell) cell.textContent = fmt2(mean(data[r]));
+  }
+  for(let c=0;c<cols;c++){
+    const cell = document.querySelector('[data-colavg="'+c+'"]');
+    if(cell) cell.textContent = fmt2(mean(data.map(row=>row[c])));
+  }
+}
+
+document.getElementById('addRow').onclick = () => {
+  rows++; data.push(Array.from({length: cols}, () => 0)); renderTable();
+};
+document.getElementById('delRow').onclick = () => {
+  if(rows > 3){ rows--; data.pop(); renderTable(); }
+};
+document.getElementById('addCol').onclick = () => {
+  cols++; data.forEach(row => row.push(0)); itemNames.push('Item ' + cols); renderTable();
+};
+document.getElementById('delCol').onclick = () => {
+  if(cols > 2){ cols--; data.forEach(row => row.pop()); itemNames.pop(); renderTable(); }
+};
+
+function pearson(x, y){
+  const mx = mean(x), my = mean(y);
+  let num = 0, dx2 = 0, dy2 = 0;
+  for(let i=0;i<x.length;i++){
+    const dx = x[i]-mx, dy = y[i]-my;
+    num += dx*dy; dx2 += dx*dx; dy2 += dy*dy;
+  }
+  const denom = Math.sqrt(dx2*dy2);
+  return denom === 0 ? 0 : num/denom;
+}
+
+function variance(arr){
+  const m = mean(arr);
+  const n = arr.length;
+  return arr.reduce((s,v)=>s+(v-m)*(v-m),0)/(n>1 ? (n-1) : 1);
+}
+
+function stdev(arr){ return Math.sqrt(variance(arr)); }
+
+function skewness(arr){
+  const n = arr.length;
+  const m = mean(arr);
+  const s = stdev(arr);
+  if(s === 0 || n < 3) return 0;
+  const sum3 = arr.reduce((acc,v)=>acc+Math.pow((v-m)/s,3),0);
+  return (n/((n-1)*(n-2))) * sum3;
+}
+
+function kurtosisExcess(arr){
+  const n = arr.length;
+  const m = mean(arr);
+  const s = stdev(arr);
+  if(s === 0 || n < 4) return 0;
+  const sum4 = arr.reduce((acc,v)=>acc+Math.pow((v-m)/s,4),0);
+  const term1 = (n*(n+1)) / ((n-1)*(n-2)*(n-3));
+  const term2 = (3*Math.pow(n-1,2)) / ((n-2)*(n-3));
+  return term1*sum4 - term2;
+}
+
+function cronbachAlpha(matrix){
+  const n = matrix[0].length;
+  const itemVars = [];
+  for(let c=0;c<n;c++){
+    const col = matrix.map(row=>row[c]);
+    itemVars.push(variance(col));
+  }
+  const totals = matrix.map(row=>row.reduce((a,b)=>a+b,0));
+  const totalVar = variance(totals);
+  const sumItemVar = itemVars.reduce((a,b)=>a+b,0);
+  if(totalVar === 0) return 0;
+  return (n/(n-1)) * (1 - sumItemVar/totalVar);
+}
+
+function splitHalf(matrix){
+  const n = matrix[0].length;
+  const half1Idx = [], half2Idx = [];
+  for(let c=0;c<n;c++){ if(c % 2 === 0) half1Idx.push(c); else half2Idx.push(c); }
+  const totals1 = matrix.map(row => half1Idx.reduce((s,c)=>s+row[c],0));
+  const totals2 = matrix.map(row => half2Idx.reduce((s,c)=>s+row[c],0));
+  const r = pearson(totals1, totals2);
+  const sb = (2*r)/(1+r);
+  return {r, sb};
+}
+
+function rTableApprox(n){
+  const df = n - 2;
+  const table = {1:0.997,2:0.997,3:0.997,4:0.950,5:0.878,6:0.811,7:0.754,8:0.707,9:0.666,10:0.632,
+    11:0.602,12:0.576,13:0.553,14:0.532,15:0.514,16:0.497,17:0.482,18:0.468,19:0.456,
+    20:0.444,21:0.433,22:0.423,23:0.413,24:0.404,25:0.396,26:0.388,27:0.381,28:0.374,
+    29:0.367,30:0.361,35:0.334,40:0.312,45:0.294,50:0.279,60:0.254,70:0.235,80:0.220,
+    90:0.207,100:0.195};
+  if(table[df] !== undefined) return table[df];
+  const keys = Object.keys(table).map(Number).sort((a,b)=>a-b);
+  let closest = keys[0];
+  for(const k of keys){ if(k <= df) closest = k; }
+  return table[closest];
+}
+
+function fmt(v){ return (Math.round(v*1000)/1000).toFixed(3); }
+
+const ALPHA_CRITERIA = [
+  { min: 0.90, max: Infinity, label: '≥ 0,90', name: 'Sangat Reliabel', tag: 'Sangat reliabel 🎉', cls: 'good' },
+  { min: 0.70, max: 0.90,     label: '0,70 – 0,89', name: 'Reliabel', tag: 'Reliabel 👍', cls: 'good2' },
+  { min: 0.60, max: 0.70,     label: '0,60 – 0,69', name: 'Cukup Reliabel', tag: 'Cukup reliabel', cls: 'mid' },
+  { min: 0.50, max: 0.60,     label: '0,50 – 0,59', name: 'Rendah', tag: 'Rendah', cls: 'low' },
+  { min: -Infinity, max: 0.50, label: '< 0,50', name: 'Tidak Reliabel', tag: 'Belum reliabel', cls: 'bad' }
+];
+
+function alphaTag(alpha){
+  const hit = ALPHA_CRITERIA.find(c => alpha >= c.min && alpha < c.max) || ALPHA_CRITERIA[ALPHA_CRITERIA.length-1];
+  return { label: hit.tag, cls: hit.cls };
+}
+
+function renderCritTable(alpha){
+  const table = document.getElementById('critTable');
+  let html = '<caption>Interpretasi nilai α</caption>';
+  ALPHA_CRITERIA.forEach(c => {
+    const active = alpha >= c.min && alpha < c.max;
+    html += '<tr class="'+(active ? 'active' : '')+'"><td>'+c.label+'</td><td>: '+c.name+(active ? ' ⬅️' : '')+'</td></tr>';
+  });
+  table.innerHTML = html;
+}
+
+function renderSpssOutput(n, k, alpha, rTable, hasManualRTabel, itemStats){
+  const el = document.getElementById('spssOutput');
+
+  let html = '<h3>Case Processing Summary</h3>';
+  html += '<table class="spss-table"><thead><tr><th></th><th></th><th class="num">N</th><th class="num">%</th></tr></thead><tbody>';
+  html += '<tr><td rowspan="3">Cases</td><td>Valid</td><td class="num">'+n+'</td><td class="num">100.0</td></tr>';
+  html += '<tr><td>Excluded<sup>a</sup></td><td class="num">0</td><td class="num">.0</td></tr>';
+  html += '<tr><td>Total</td><td class="num">'+n+'</td><td class="num">100.0</td></tr>';
+  html += '</tbody></table>';
+  html += '<div class="spss-note">a. Listwise deletion based on all variables in the procedure.</div>';
+
+  html += '<h3>Reliability Statistics</h3>';
+  html += '<table class="spss-table"><thead><tr><th class="num">Cronbach\'s Alpha</th><th class="num">N of Items</th></tr></thead><tbody>';
+  html += '<tr><td class="num">'+fmt(alpha)+'</td><td class="num">'+k+'</td></tr>';
+  html += '</tbody></table>';
+
+  html += '<h3>Item-Total Statistics</h3>';
+  html += '<table class="spss-table"><thead><tr>';
+  html += '<th></th><th class="num">Scale Mean if Item Deleted</th><th class="num">Scale Variance if Item Deleted</th><th class="num">Corrected Item-Total Correlation</th><th class="num">Cronbach\'s Alpha if Item Deleted</th>';
+  html += '</tr></thead><tbody>';
+  itemStats.forEach(s => {
+    html += '<tr><td>'+s.item+'</td><td class="num">'+fmt2(s.scaleMeanDeleted)+'</td><td class="num">'+fmt2(s.scaleVarDeleted)+'</td><td class="num">'+fmt(s.correctedR)+'</td><td class="num">'+(isNaN(s.alphaDeleted) ? '.' : fmt(s.alphaDeleted))+'</td></tr>';
+  });
+  html += '</tbody></table>';
+  html += '<div class="spss-note">r tabel (n='+n+', &alpha;=0.05)'+(hasManualRTabel ? ' — diisi manual' : '')+' = '+fmt(rTable)+'. Item valid bila Corrected Item-Total Correlation &gt; r tabel.</div>';
+
+  el.innerHTML = html;
+
+  document.getElementById('copySpss').onclick = () => {
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copySpss');
+      const old = btn.textContent;
+      btn.textContent = '✅ Tersalin!';
+      setTimeout(()=>{ btn.textContent = old; }, 1500);
+    });
+  };
+}
+
+function renderStepByStep(matrix, names, k, n){
+  const el = document.getElementById('stepByStep');
+  const itemVars = [];
+  const itemMeans = [];
+  for(let c=0;c<k;c++){
+    const col = matrix.map(row=>row[c]);
+    itemMeans.push(mean(col));
+    itemVars.push(variance(col));
+  }
+  const sumItemVar = itemVars.reduce((a,b)=>a+b,0);
+  const totals = matrix.map(row=>row.reduce((a,b)=>a+b,0));
+  const yMean = mean(totals);
+  const totalVar = variance(totals);
+  const sumSqDev = totals.reduce((s,y)=>s+(y-yMean)*(y-yMean),0);
+  const alpha = (k/(k-1)) * (1 - sumItemVar/totalVar);
+  const aTag = alphaTag(alpha);
+
+  let html = '';
+
+  // Step 1: varians tiap item
+  html += '<div class="step-card"><h4><span class="stepnum">1</span> Hitung varians tiap item</h4>';
+  html += '<table class="step-table"><tr><th>Item</th><th>Skor ('+n+' data)</th><th>Rata-rata</th><th>Varians (s²ᵢ)</th></tr>';
+  for(let c=0;c<k;c++){
+    const col = matrix.map(row=>row[c]);
+    html += '<tr><td>'+names[c]+'</td><td>'+col.join(', ')+'</td><td>'+fmt2(itemMeans[c])+'</td><td>'+fmt2(itemVars[c])+'</td></tr>';
+  }
+  html += '</table>';
+  html += '<div class="step-formula">Jumlah varians item (&Sigma;s²ᵢ) = '+itemVars.map(v=>fmt2(v)).join(' + ')+' = <b>'+fmt2(sumItemVar)+'</b></div>';
+  html += '</div>';
+
+  // Step 2: varians total skor
+  html += '<div class="step-card"><h4><span class="stepnum">2</span> Hitung varians total skor</h4>';
+  html += '<table class="step-table"><tr><th>Total skor (Y)</th><th>Y − Ȳ</th><th>(Y − Ȳ)²</th></tr>';
+  totals.forEach(y => {
+    const dev = y - yMean;
+    html += '<tr><td>'+fmt2(y)+'</td><td>'+fmt2(dev)+'</td><td>'+fmt2(dev*dev)+'</td></tr>';
+  });
+  html += '</table>';
+  html += '<div class="step-formula">Ȳ (rata-rata total) = '+fmt2(yMean)+' &nbsp;&middot;&nbsp; s²ₜ = &Sigma;(Y−Ȳ)² / (n−1) = '+fmt2(sumSqDev)+' / '+(n-1)+' = <b>'+fmt2(totalVar)+'</b></div>';
+  html += '</div>';
+
+  // Step 3: masukkan ke rumus
+  html += '<div class="step-card"><h4><span class="stepnum">3</span> Masukkan ke rumus Cronbach&#39;s Alpha</h4>';
+  html += '<div class="step-formula">\\( \\alpha = \\dfrac{k}{k-1}\\left(1-\\dfrac{\\sum s_i^2}{s_t^2}\\right) = \\dfrac{'+k+'}{'+(k-1)+'}\\left(1-\\dfrac{'+fmt2(sumItemVar)+'}{'+fmt2(totalVar)+'}\\right) \\)</div>';
+  html += '</div>';
+
+  // Step 4: hasil
+  html += '<div class="step-card"><h4><span class="stepnum">4</span> Hasil &amp; interpretasi</h4>';
+  html += '<div class="step-result"><div class="big">'+fmt(alpha)+'</div><span class="tag '+aTag.cls+'">'+aTag.label+'</span></div>';
+  html += '<p style="font-size:12.5px; color:var(--ink-soft); text-align:center; margin:10px 0 0;">k = '+k+' item &middot; Σs²ᵢ = '+fmt2(sumItemVar)+' &middot; s²ₜ = '+fmt2(totalVar)+'</p>';
+  html += '</div>';
+
+  el.innerHTML = html;
+  if(window.renderMathInElement){
+    renderMathInElement(el, {delimiters:[{left:'\\(', right:'\\)', display:false},{left:'\\[', right:'\\]', display:true}]});
+  }
+}
+
+function normalPdf(x, m, s){
+  return (1/(s*Math.sqrt(2*Math.PI))) * Math.exp(-0.5*Math.pow((x-m)/s,2));
+}
+
+function renderNormalCurve(totals){
+  const n = totals.length;
+  const m = mean(totals);
+  const s = stdev(totals);
+  const sk = skewness(totals);
+  const ku = kurtosisExcess(totals);
+
+  const statsEl = document.getElementById('normalStats');
+  statsEl.innerHTML =
+    '<div class="stat mint"><div class="label">Mean (Ȳ)</div><div class="value">'+fmt2(m)+'</div></div>' +
+    '<div class="stat peach"><div class="label">Std. deviasi (s)</div><div class="value">'+fmt2(s)+'</div></div>' +
+    '<div class="stat yellow"><div class="label">Skewness</div><div class="value">'+fmt2(sk)+'</div></div>' +
+    '<div class="stat mint"><div class="label">Kurtosis (excess)</div><div class="value">'+fmt2(ku)+'</div></div>';
+
+  // Histogram bins
+  const minV = Math.min(...totals), maxV = Math.max(...totals);
+  const range = Math.max(maxV - minV, 1e-6);
+  const binCount = Math.max(4, Math.min(9, Math.ceil(Math.sqrt(n))+1));
+  const binWidth = range / binCount;
+  const bins = Array.from({length:binCount}, () => 0);
+  totals.forEach(v => {
+    let idx = Math.floor((v - minV) / binWidth);
+    if(idx >= binCount) idx = binCount - 1;
+    if(idx < 0) idx = 0;
+    bins[idx]++;
+  });
+
+  const W = 640, H = 300, padL = 40, padR = 20, padT = 20, padB = 34;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxBinCount = Math.max(...bins, 1);
+
+  // Bell curve points scaled so the curve's expected-count matches histogram scale
+  const curvePts = [];
+  const steps = 60;
+  const xMin = minV - binWidth, xMax = maxV + binWidth;
+  let maxExpected = 0;
+  for(let i=0;i<=steps;i++){
+    const x = xMin + (xMax-xMin)*(i/steps);
+    const expected = s > 0 ? n * binWidth * normalPdf(x, m, s) : 0;
+    if(expected > maxExpected) maxExpected = expected;
+  }
+  const scaleMax = Math.max(maxBinCount, maxExpected, 1);
+
+  for(let i=0;i<=steps;i++){
+    const x = xMin + (xMax-xMin)*(i/steps);
+    const expected = s > 0 ? n * binWidth * normalPdf(x, m, s) : 0;
+    const px = padL + ((x - xMin)/(xMax - xMin)) * plotW;
+    const py = padT + plotH - (expected/scaleMax)*plotH;
+    curvePts.push(px.toFixed(1)+','+py.toFixed(1));
+  }
+
+  let bars = '';
+  const barGap = 3;
+  const barW = plotW / binCount - barGap;
+  bins.forEach((count, i) => {
+    const bh = (count/scaleMax) * plotH;
+    const bx = padL + i*(plotW/binCount) + barGap/2;
+    const by = padT + plotH - bh;
+    bars += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+Math.max(barW,1).toFixed(1)+'" height="'+Math.max(bh,0).toFixed(1)+'" rx="4" fill="var(--mint)" opacity="0.85"></rect>';
+  });
+
+  let axisLabels = '';
+  for(let i=0;i<=binCount;i++){
+    const x = minV + i*binWidth;
+    const px = padL + (i/binCount)*plotW;
+    axisLabels += '<text x="'+px.toFixed(1)+'" y="'+(H-padB+16)+'" font-size="10" fill="var(--ink-soft)" text-anchor="middle">'+fmt2(x)+'</text>';
+  }
+
+  const svg =
+    '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">' +
+      '<line x1="'+padL+'" y1="'+(padT+plotH)+'" x2="'+(padL+plotW)+'" y2="'+(padT+plotH)+'" stroke="var(--line)" stroke-width="2"></line>' +
+      bars +
+      '<polyline points="'+curvePts.join(' ')+'" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>' +
+      '<line x1="'+padL+'" y1="'+padT+'" x2="'+padL+'" y2="'+(padT+plotH)+'" stroke="var(--line)" stroke-width="2"></line>' +
+      axisLabels +
+    '</svg>';
+
+  document.getElementById('normalSvgWrap').innerHTML = svg;
+
+  const isNormal = Math.abs(sk) < 2 && Math.abs(ku) < 2;
+  document.getElementById('normalNote').innerHTML =
+    'Skewness = <b>'+fmt2(sk)+'</b> (kemencengan) &middot; Kurtosis (excess) = <b>'+fmt2(ku)+'</b> (keruncingan).<br>' +
+    (isNormal
+      ? 'Kedua nilai berada di rentang −2 sampai +2, jadi skor total <b>cenderung berdistribusi normal</b> 🔔.'
+      : 'Ada nilai yang di luar rentang −2 sampai +2, jadi skor total <b>cenderung tidak/kurang normal</b>. Batang biru (data asli) vs garis merah (kurva normal ideal) — makin jauh bentuknya, makin menjauh dari normal.') +
+    ' Ini adalah indikator awal berbasis skewness/kurtosis; untuk kepastian formal gunakan uji Shapiro‑Wilk (n ≤ 50) atau Kolmogorov‑Smirnov di SPSS/JASP/R.';
+}
+
+document.getElementById('calc').onclick = () => {
+  const n = rows;
+  const k = cols;
+
+  // Total score per responden (semua item)
+  const totals = data.map(row=>row.reduce((a,b)=>a+b,0));
+  const totalVar = variance(totals);
+
+  // Statistik tiap item ala SPSS "Item-Total Statistics"
+  const itemStats = [];
+  for(let c=0;c<k;c++){
+    const itemScores = data.map(row=>row[c]);
+    const restTotals = data.map(row=>row.reduce((a,b)=>a+b,0) - row[c]);
+    const correctedR = pearson(itemScores, restTotals);
+
+    // Scale mean & variance if item deleted
+    const scaleMeanDeleted = mean(restTotals);
+    const scaleVarDeleted = variance(restTotals);
+
+    // Alpha jika item ini dihapus
+    const reducedMatrix = data.map(row => row.filter((_,idx)=>idx!==c));
+    const alphaDeleted = k > 2 ? cronbachAlpha(reducedMatrix) : NaN;
+
+    itemStats.push({
+      item: itemNames[c],
+      scaleMeanDeleted, scaleVarDeleted,
+      correctedR, alphaDeleted
+    });
+  }
+
+  const alpha = cronbachAlpha(data);
+  const sh = splitHalf(data);
+  const rTabelManualInput = parseFloat(document.getElementById('rTabelManual').value);
+  const hasManualRTabel = !isNaN(rTabelManualInput);
+  const rTable = hasManualRTabel ? rTabelManualInput : rTableApprox(n);
+  const aTag = alphaTag(alpha);
+  renderCritTable(alpha);
+
+  const caseTableEl = document.getElementById('caseTable');
+  caseTableEl.innerHTML =
+    '<tr><th>Keterangan</th><th style="text-align:right;">N</th><th style="text-align:right;">%</th></tr>' +
+    '<tr><td>Kasus valid</td><td class="num">'+n+'</td><td class="num">100.0</td></tr>' +
+    '<tr><td>Kasus dikecualikan</td><td class="num">0</td><td class="num">0.0</td></tr>' +
+    '<tr><td>Total kasus</td><td class="num">'+n+'</td><td class="num">100.0</td></tr>' +
+    '<tr><td colspan="3" style="font-size:11.5px; color:var(--ink-soft); border-bottom:none; padding-top:8px;">Jumlah item: '+k+' &middot; r tabel yang dipakai: '+fmt(rTable)+(hasManualRTabel ? ' (manual)' : ' (otomatis, n='+n+')')+'</td></tr>';
+
+  const statsDiv = document.getElementById('reliabilityStats');
+  statsDiv.innerHTML =
+    '<div class="stat mint"><div class="label">Cronbach&#39;s alpha</div><div class="value">'+fmt(alpha)+'</div><span class="tag '+aTag.cls+'">'+aTag.label+'</span></div>' +
+    '<div class="stat peach"><div class="label">N of items</div><div class="value">'+k+'</div></div>' +
+    '<div class="stat yellow"><div class="label">r tabel'+(hasManualRTabel ? ' (manual)' : ' (n='+n+', α=0.05)')+'</div><div class="value">'+fmt(rTable)+'</div></div>' +
+    '<div class="stat mint"><div class="label">Split-half (Spearman-Brown)</div><div class="value">'+fmt(sh.sb)+'</div></div>';
+
+  const itemTableEl = document.getElementById('itemTable');
+  let rowsHtml = '<tr><th>Item</th><th>Scale mean if item deleted</th><th>Scale variance if item deleted</th><th>Corrected item-total correlation</th><th>Cronbach\\u2019s alpha if item deleted</th><th>Status</th></tr>';
+  itemStats.forEach(s => {
+    const valid = s.correctedR > rTable;
+    rowsHtml += '<tr><td>'+s.item+'</td><td>'+fmt2(s.scaleMeanDeleted)+'</td><td>'+fmt2(s.scaleVarDeleted)+'</td><td>'+fmt(s.correctedR)+'</td><td>'+(isNaN(s.alphaDeleted) ? '—' : fmt(s.alphaDeleted))+'</td><td><span class="pill '+(valid?'valid':'invalid')+'">'+(valid?'✅ Valid':'❌ Tidak valid')+'</span></td></tr>';
+  });
+  itemTableEl.innerHTML = rowsHtml;
+
+  document.getElementById('noteBox').innerHTML =
+    'Format tabel ini meniru output <b>Item-Total Statistics</b> dan <b>Reliability Statistics</b> di SPSS (menu Analyze &gt; Scale &gt; Reliability Analysis). Item dianggap <b>valid</b> kalau Corrected Item-Total Correlation &gt; r tabel. Kalau "Cronbach&#39;s alpha if item deleted" lebih besar dari alpha keseluruhan, item itu layak dipertimbangkan untuk dibuang demi reliabilitas yang lebih baik 🍃';
+
+  renderSpssOutput(n, k, alpha, rTable, hasManualRTabel, itemStats);
+  renderStepByStep(data, itemNames, k, n);
+  renderNormalCurve(totals);
+
+  document.getElementById('results').style.display = 'block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth', block:'nearest'});
+};
+
+// ---------------------------------------------------------------------
+// TAB + SWIPE LOGIC (klik tab, drag mouse, atau geser sentuhan/trackpad)
+// ---------------------------------------------------------------------
+(function(){
+  const tabbar = document.getElementById('tabbar');
+  const swipeArea = document.getElementById('tabSwipeArea');
+  const track = document.getElementById('tabTrack');
+  const buttons = Array.from(tabbar.querySelectorAll('.tabbtn'));
+  const TOTAL_TABS = buttons.length;
+  const STEP_PCT = 100 / TOTAL_TABS;
+  track.style.width = (TOTAL_TABS * 100) + '%';
+  Array.from(track.querySelectorAll('.tab-panel')).forEach(p => {
+    p.style.flex = '0 0 ' + STEP_PCT + '%';
+    p.style.width = STEP_PCT + '%';
+  });
+  let current = 0;
+  let dragging = false;
+  let startX = 0;
+  let deltaX = 0;
+  let areaWidth = swipeArea.clientWidth || 1;
+
+  function goTo(index, animate){
+    current = Math.max(0, Math.min(TOTAL_TABS - 1, index));
+    buttons.forEach((b, i) => b.classList.toggle('active', i === current));
+    track.classList.toggle('no-transition', !animate);
+    track.style.transform = 'translateX(' + (-current * STEP_PCT) + '%)';
+  }
+
+  buttons.forEach((btn, i) => {
+    btn.addEventListener('click', () => goTo(i, true));
+  });
+
+  window.addEventListener('resize', () => { areaWidth = swipeArea.clientWidth || 1; });
+
+  function dragStart(x){
+    dragging = true;
+    startX = x;
+    deltaX = 0;
+    areaWidth = swipeArea.clientWidth || 1;
+    swipeArea.classList.add('dragging');
+    track.classList.add('no-transition');
+  }
+  function dragMove(x){
+    if(!dragging) return;
+    deltaX = x - startX;
+    const basePercent = -current * STEP_PCT;
+    const dragPercent = (deltaX / areaWidth) * STEP_PCT;
+    track.style.transform = 'translateX(' + (basePercent + dragPercent) + '%)';
+  }
+  function dragEnd(){
+    if(!dragging) return;
+    dragging = false;
+    swipeArea.classList.remove('dragging');
+    const threshold = areaWidth * 0.18;
+    if(deltaX <= -threshold) goTo(current + 1, true);
+    else if(deltaX >= threshold) goTo(current - 1, true);
+    else goTo(current, true);
+  }
+
+  // Mouse drag (desktop)
+  swipeArea.addEventListener('mousedown', e => dragStart(e.clientX));
+  window.addEventListener('mousemove', e => dragMove(e.clientX));
+  window.addEventListener('mouseup', dragEnd);
+
+  // Touch swipe (mobile/tablet)
+  swipeArea.addEventListener('touchstart', e => dragStart(e.touches[0].clientX), {passive:true});
+  swipeArea.addEventListener('touchmove', e => dragMove(e.touches[0].clientX), {passive:true});
+  swipeArea.addEventListener('touchend', dragEnd);
+
+  // Trackpad geser horizontal (dua jari kiri-kanan)
+  swipeArea.addEventListener('wheel', e => {
+    if(Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 8){
+      e.preventDefault();
+      if(e.deltaX > 0) goTo(current + 1, true);
+      else goTo(current - 1, true);
+    }
+  }, {passive:false});
+
+  goTo(0, false);
+})();
+
+renderTable();
+
+// ---------------------------------------------------------------------
+// FORMULA CARD TABS
+// ---------------------------------------------------------------------
+(function(){
+  const ftabs = Array.from(document.querySelectorAll('.ftab'));
+  const fpanels = Array.from(document.querySelectorAll('.fpanel'));
+  ftabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = btn.dataset.f;
+      ftabs.forEach(b => b.classList.toggle('active', b === btn));
+      fpanels.forEach(p => p.classList.toggle('active', p.dataset.fp === idx));
+    });
+  });
+})();
+
+window.addEventListener('load', () => {
+  if(window.renderMathInElement){
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left:'\\(', right:'\\)', display:false},
+        {left:'\\[', right:'\\]', display:true}
+      ]
+    });
+  }
+});
+</script>
+</body>
+</html>
